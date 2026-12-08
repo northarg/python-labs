@@ -24,3 +24,13 @@ class Modulator:
 
     def am(self, message, depth=0.6):
         return (1 + depth * message) * self.generator.sine(self.carrier_frequency)
+
+    def fm(self, message, deviation=30):
+        time = self.generator.time
+        integral = (np.cumsum(message) - message) / self.generator.sample_rate
+        return np.sin(2 * np.pi * (self.carrier_frequency * time + deviation * integral))
+
+    def pm(self, message, sensitivity=1):
+        return np.sin(
+            2 * np.pi * self.carrier_frequency * self.generator.time + sensitivity * message
+        )
