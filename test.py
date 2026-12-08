@@ -1,1 +1,1 @@
-print("\033[1mHello, World from main!\033[0m")
+print("\033[1mHello, Git from main!\033[0m")
