@@ -1,0 +1,14 @@
+Step 4/5 : COPY ros2_ws/src/ src/
+ ---> 2c2f93d88afc
+Step 5/5 : RUN . /opt/ros/humble/setup.sh && colcon build --packages-select my_radar_pkg my_image_subscriber
+ ---> Running in 6e298e6383cc
+Starting >>> my_image_subscriber
+Starting >>> my_radar_pkg
+Finished <<< my_radar_pkg [0.61s]
+Finished <<< my_image_subscriber [0.62s]
+
+Summary: 2 packages finished [0.79s]
+ ---> Removed intermediate container 6e298e6383cc
+ ---> 2984a16ef257
+Successfully built 2984a16ef257
+Successfully tagged python-labs-ros2-guest:latest

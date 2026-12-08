@@ -1,0 +1,24 @@
+/events/read_split [rosbag2_interfaces/msg/ReadSplitEvent]
+/parameter_events [rcl_interfaces/msg/ParameterEvent]
+/robotcar/radar/cart [sensor_msgs/msg/Image]
+/robotcar/stereo/right [sensor_msgs/msg/Image]
+/rosout [rcl_interfaces/msg/Log]
+average rate: 15.845
+	min: 0.005s max: 0.333s std dev: 0.12135s window: 17
+average rate: 8.413
+	min: 0.006s max: 0.352s std dev: 0.15252s window: 20
+average rate: 5.898
+	min: 0.006s max: 0.364s std dev: 0.16256s window: 20
+mono8
+---
+average rate: 9.148
+	min: 0.031s max: 0.235s std dev: 0.06018s window: 12
+average rate: 12.426
+	min: 0.017s max: 0.182s std dev: 0.05011s window: 20
+average rate: 10.071
+	min: 0.039s max: 0.322s std dev: 0.07987s window: 20
+A message was lost!!!
+	total count change:1
+	total count: 1---
+bgr8
+---

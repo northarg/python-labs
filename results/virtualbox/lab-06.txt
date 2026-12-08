@@ -1,0 +1,6 @@
+python-labs-jammy
+PRETTY_NAME="Ubuntu 22.04.5 LTS"
+1 publisher(s), 1 subscriber(s), 1 Hz -> [6]
+1 publisher(s), 2 subscriber(s), 5 Hz -> [29, 29]
+2 publisher(s), 1 subscriber(s), 5 Hz -> [59]
+2 publisher(s), 2 subscriber(s), 5 Hz -> [64, 64]

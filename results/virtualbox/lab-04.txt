@@ -1,0 +1,2 @@
+figures.png: PNG image data, 960 x 720, 8-bit/color RGBA, non-interlaced
+8b5a3677f7be63ad34f26019f9229d03ab4b3b03b09f23730c3cdffdf261eb0e  figures.png

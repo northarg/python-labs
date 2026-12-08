@@ -1,0 +1,11 @@
+
+Files:             rosbag2_2025_04_04-20_51_13_0.db3
+Bag size:          3.7 GiB
+Storage id:        sqlite3
+Duration:          75.949180513s
+Start:             Apr  4 2025 17:51:15.968752721 (1743789075.968752721)
+End:               Apr  4 2025 17:52:31.917933234 (1743789151.917933234)
+Messages:          1261
+Topic information: Topic: /robotcar/stereo/right | Type: sensor_msgs/msg/Image | Count: 1009 | Serialization Format: cdr
+                   Topic: /robotcar/radar/cart | Type: sensor_msgs/msg/Image | Count: 252 | Serialization Format: cdr
+

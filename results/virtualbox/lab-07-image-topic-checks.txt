@@ -1,0 +1,43 @@
+/events/read_split [rosbag2_interfaces/msg/ReadSplitEvent]
+/parameter_events [rcl_interfaces/msg/ParameterEvent]
+/robotcar/radar/cart [sensor_msgs/msg/Image]
+/robotcar/stereo/right [sensor_msgs/msg/Image]
+/rosout [rcl_interfaces/msg/Log]
+/robotcar/radar/cart
+WARNING: topic [/robotcar/radar/cart] does not appear to be published yet
+Could not determine the type for the passed topic
+average rate: 1.872
+	min: 0.328s max: 1.111s std dev: 0.33323s window: 4
+average rate: 1.910
+	min: 0.266s max: 1.111s std dev: 0.33304s window: 7
+average rate: 1.757
+	min: 0.266s max: 1.111s std dev: 0.31726s window: 9
+average rate: 1.780
+	min: 0.266s max: 1.111s std dev: 0.28944s window: 12
+average rate: 2.030
+	min: 0.266s max: 1.111s std dev: 0.27767s window: 16
+average rate: 2.225
+	min: 0.252s max: 1.111s std dev: 0.26312s window: 20
+average rate: 2.399
+	min: 0.252s max: 0.979s std dev: 0.22111s window: 20
+/robotcar/stereo/right
+bgr8
+---
+average rate: 6.335
+	min: 0.049s max: 0.327s std dev: 0.09030s window: 7
+average rate: 4.260
+	min: 0.049s max: 0.748s std dev: 0.20064s window: 9
+average rate: 5.838
+	min: 0.032s max: 0.748s std dev: 0.15886s window: 19
+average rate: 5.675
+	min: 0.032s max: 0.748s std dev: 0.17173s window: 20
+average rate: 5.263
+	min: 0.032s max: 0.877s std dev: 0.19655s window: 20
+average rate: 4.401
+	min: 0.032s max: 0.877s std dev: 0.21609s window: 20
+average rate: 3.846
+	min: 0.032s max: 0.877s std dev: 0.25811s window: 20
+average rate: 3.434
+	min: 0.032s max: 0.877s std dev: 0.29207s window: 20
+average rate: 2.859
+	min: 0.033s max: 0.877s std dev: 0.29467s window: 20

@@ -1,0 +1,14 @@
+
+Files:             output_bag.db3
+Bag size:          3.8 GiB
+Storage id:        sqlite3
+Duration:          280.990136322s
+Start:             Nov  2 2024 11:49:47.922426391 (1730548187.922426391)
+End:               Nov  2 2024 11:54:28.912562713 (1730548468.912562713)
+Messages:          61617
+Topic information: Topic: /aufd/merged/points | Type: sensor_msgs/msg/PointCloud2 | Count: 2809 | Serialization Format: cdr
+                   Topic: /radar/points/dynamic | Type: sensor_msgs/msg/PointCloud2 | Count: 5619 | Serialization Format: cdr
+                   Topic: /radar/points/static | Type: sensor_msgs/msg/PointCloud2 | Count: 5618 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 47558 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 13 | Serialization Format: cdr
+

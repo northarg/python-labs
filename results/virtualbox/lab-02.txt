@@ -1,0 +1,6 @@
+python-labs-focal
+Ubuntu 20.04.6 LTS
+aarch64
+Python 3.8.10
+git version 2.25.1
+Учебный проект по прикладному программированию на Python

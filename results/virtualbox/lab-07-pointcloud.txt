@@ -1,0 +1,63 @@
+
+Files:             output_bag.db3
+Bag size:          3.8 GiB
+Storage id:        sqlite3
+Duration:          280.990136322s
+Start:             Nov  2 2024 11:49:47.922426391 (1730548187.922426391)
+End:               Nov  2 2024 11:54:28.912562713 (1730548468.912562713)
+Messages:          61617
+Topic information: Topic: /aufd/merged/points | Type: sensor_msgs/msg/PointCloud2 | Count: 2809 | Serialization Format: cdr
+                   Topic: /radar/points/dynamic | Type: sensor_msgs/msg/PointCloud2 | Count: 5619 | Serialization Format: cdr
+                   Topic: /radar/points/static | Type: sensor_msgs/msg/PointCloud2 | Count: 5618 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 47558 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 13 | Serialization Format: cdr
+
+/aufd/merged/points [sensor_msgs/msg/PointCloud2]
+/events/read_split [rosbag2_interfaces/msg/ReadSplitEvent]
+/parameter_events [rcl_interfaces/msg/ParameterEvent]
+/radar/points/dynamic [sensor_msgs/msg/PointCloud2]
+/radar/points/static [sensor_msgs/msg/PointCloud2]
+/rosout [rcl_interfaces/msg/Log]
+/tf [tf2_msgs/msg/TFMessage]
+/tf_static [tf2_msgs/msg/TFMessage]
+
+--- /aufd/merged/points ---
+A message was lost!!!
+	total count change:1
+	total count: 1---
+A message was lost!!!
+	total count change:1
+	total count: 2---
+A message was lost!!!
+	total count change:1
+average rate: 5.399
+	min: 0.094s max: 0.473s std dev: 0.12891s window: 7
+average rate: 5.185
+	min: 0.094s max: 0.473s std dev: 0.10707s window: 12
+
+--- /radar/points/dynamic ---
+28
+---
+average rate: 20.003
+	min: 0.043s max: 0.057s std dev: 0.00262s window: 22
+average rate: 19.984
+	min: 0.046s max: 0.053s std dev: 0.00156s window: 25
+
+--- /radar/points/static ---
+36
+---
+average rate: 19.993
+	min: 0.039s max: 0.061s std dev: 0.00393s window: 21
+average rate: 20.004
+	min: 0.048s max: 0.052s std dev: 0.00096s window: 25
+
+--- /tf ---
+[geometry_msgs.msg.TransformStamped(header=std_msgs.msg.Header(stamp=builtin_interfaces.msg.Time(sec=1730548207, nanosec=812932386), frame_id='lidar_top/os_sensor'), child_frame_id='lidar_top/os_imu', transform=geometry_msgs.msg.Transform(translation=geometry_msgs.msg.Vector3(x=0.006253, y=-0.011775, z=0.007645), rotation=geometry_msgs.msg.Quaternion(x=0.0, y=0.0, z=0.0, w=1.0)))]
+---
+average rate: 187.913
+	min: 0.000s max: 0.013s std dev: 0.00470s window: 25
+average rate: 139.793
+	min: 0.000s max: 0.019s std dev: 0.00512s window: 25
+
+--- /tf_static ---
+[WARN] [1796766498.515875056] [_ros2cli_22712]: New publisher discovered on topic '/tf_static', offering incompatible QoS. No messages will be received from it. Last incompatible policy: DURABILITY
