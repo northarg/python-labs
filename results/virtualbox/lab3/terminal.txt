@@ -1,0 +1,146 @@
+
+Ubuntu и Git
+$ hostname
+python-labs-focal
+$ grep PRETTY_NAME /etc/os-release
+PRETTY_NAME="Ubuntu 20.04.6 LTS"
+$ git --version
+git version 2.25.1
+$ git config --global user.name 'Python Lab'
+$ git config --global user.email python-lab@example.invalid
+$ git config --list
+user.name=Python Lab
+user.email=python-lab@example.invalid
+
+7.1 Создание нового локального репозитория
+$ mkdir my-first-project
+$ cd my-first-project
+$ git init
+Initialized empty Git repository in /home/lab/my-first-project/.git/
+$ git symbolic-ref HEAD refs/heads/main
+$ cat test.py
+print('Hello, World!')
+$ python3 test.py
+Hello, World!
+$ git add test.py
+$ git commit -m 'Создан первый файл проекта'
+[main (root-commit) bd5f3a1] Создан первый файл проекта
+ 1 file changed, 1 insertion(+)
+ create mode 100644 test.py
+
+7.2 Ветка feature-header и слияние в main
+$ git branch feature-header
+$ git checkout feature-header
+Switched to branch 'feature-header'
+$ git status
+On branch feature-header
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   test.py
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ git diff -- test.py
+diff --git a/test.py b/test.py
+index 0990720..27767a8 100644
+--- a/test.py
++++ b/test.py
+@@ -1 +1 @@
+-print('Hello, World!')
++print("\033[1mHello, World!\033[0m")
+$ git add test.py
+$ git commit -m 'Добавлены стили для заголовка'
+[feature-header 4ef0733] Добавлены стили для заголовка
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git checkout main
+Switched to branch 'main'
+$ git merge feature-header
+Updating bd5f3a1..4ef0733
+Fast-forward
+ test.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline --decorate -2
+4ef0733 (HEAD -> main, feature-header) Добавлены стили для заголовка
+bd5f3a1 Создан первый файл проекта
+
+7.3 Проверка push на локальном Git-адресе
+$ git init --bare /home/lab/lab3-remote.git
+Initialized empty Git repository in /home/lab/lab3-remote.git/
+$ git remote add origin file:///home/lab/lab3-remote.git
+$ git remote -v
+origin	file:///home/lab/lab3-remote.git (fetch)
+origin	file:///home/lab/lab3-remote.git (push)
+$ git push -u origin main
+To file:///home/lab/lab3-remote.git
+ * [new branch]      main -> main
+Branch 'main' set up to track remote branch 'main' from 'origin'.
+$ git ls-remote --heads origin
+4ef07331603c42812a8f0d3583c0c508f05e5908	refs/heads/main
+
+7.4.1 README.md
+$ git add README.md
+$ git commit -m 'Добавлен файл README.md'
+[main 03e0b57] Добавлен файл README.md
+ 1 file changed, 2 insertions(+)
+ create mode 100644 README.md
+
+7.4.2 .gitignore
+$ git add .gitignore
+$ git commit -m 'Добавлен файл .gitignore'
+[main 1c4cab8] Добавлен файл .gitignore
+ 1 file changed, 3 insertions(+)
+ create mode 100644 .gitignore
+$ git check-ignore -v __pycache__/test.cpython-38.pyc
+.gitignore:1:__pycache__/	__pycache__/test.cpython-38.pyc
+
+7.4.3 Создание и разрешение конфликта
+$ git checkout -b conflict-greeting
+Switched to a new branch 'conflict-greeting'
+$ git add test.py
+$ git commit -m 'Изменено приветствие в ветке conflict-greeting'
+[conflict-greeting 56e82a0] Изменено приветствие в ветке conflict-greeting
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git checkout main
+Switched to branch 'main'
+Your branch is ahead of 'origin/main' by 2 commits.
+  (use "git push" to publish your local commits)
+$ git add test.py
+$ git commit -m 'Изменено приветствие в ветке main'
+[main 6743ab5] Изменено приветствие в ветке main
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git merge conflict-greeting
+Auto-merging test.py
+CONFLICT (content): Merge conflict in test.py
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status --short
+UU test.py
+$ cat test.py
+<<<<<<< HEAD
+print("\033[1mHello, World from main!\033[0m")
+=======
+print("\033[1mHello, Git!\033[0m")
+>>>>>>> conflict-greeting
+$ git add test.py
+$ git commit -m 'Разрешён конфликт в test.py'
+[main eb2ca1c] Разрешён конфликт в test.py
+$ python3 test.py
+[1mHello, Git from main![0m
+$ git status --short
+
+Итоговая история и повторная отправка
+$ git push
+To file:///home/lab/lab3-remote.git
+   4ef0733..eb2ca1c  main -> main
+$ git ls-remote --heads origin
+eb2ca1c086b16739184b66871a254840024fedfa	refs/heads/main
+$ git log --all --graph --oneline --decorate
+*   eb2ca1c (HEAD -> main, origin/main) Разрешён конфликт в test.py
+|\  
+| * 56e82a0 (conflict-greeting) Изменено приветствие в ветке conflict-greeting
+* | 6743ab5 Изменено приветствие в ветке main
+|/  
+* 1c4cab8 Добавлен файл .gitignore
+* 03e0b57 Добавлен файл README.md
+* 4ef0733 (feature-header) Добавлены стили для заголовка
+* bd5f3a1 Создан первый файл проекта
+$ git bundle create /home/lab/lab3-replay.bundle main feature-header conflict-greeting
